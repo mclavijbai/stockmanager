@@ -32,12 +32,8 @@ public class Category {
         return description;
     }
 
-    public long getID() {
+    public Long getId() {
         return id;
-    }
-
-    public void setID(Long id) {
-        this.id = id;
     }
 
     public void setName(String name) {
