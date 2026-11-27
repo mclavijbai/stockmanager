@@ -33,7 +33,7 @@ public class PurchaseOrder {
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    @Column(nullable = false)
+    @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal total;
 
     public PurchaseOrder() {
