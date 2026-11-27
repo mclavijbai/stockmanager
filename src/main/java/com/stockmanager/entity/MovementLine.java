@@ -12,11 +12,11 @@ public class MovementLine {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "movement_id")
+    @JoinColumn(name = "movement_id", nullable = false)
     private StockMovement movement;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id")
+    @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
     @Min(1)
