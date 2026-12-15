@@ -9,5 +9,5 @@ public record WarehouseRequest(
         String name,
 
         @Size(max = 255)
-        String location
+        String address
 ) {}
