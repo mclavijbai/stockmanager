@@ -1,7 +1,12 @@
 package com.stockmanager.dto.category;
 
+import java.util.List;
+
 public record CategoryResponse(
         Long id,
         String name,
-        String description
+        String fullPath,
+        Long parentId,
+        String parentName,
+        List<CategoryResponse> subcategories
 ) {}

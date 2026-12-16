@@ -1,6 +1,8 @@
 package com.stockmanager.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "categories")
@@ -10,37 +12,32 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 100)
     private String name;
 
-    @Column
-    private String description;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private Category parent;
 
-    public Category() {
-    }
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    private List<Category> subcategories = new ArrayList<>();
 
-    public Category(String name, String description) {
+    public Category() {}
+
+    public Category(String name, Category parent) {
         this.name = name;
-        this.description = description;
+        this.parent = parent;
     }
 
-    public String getName() {
-        return name;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public String getDescription() {
-        return description;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public Long getId() {
-        return id;
-    }
+    public Category getParent() { return parent; }
+    public void setParent(Category parent) { this.parent = parent; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    public List<Category> getSubcategories() { return subcategories; }
+    public void setSubcategories(List<Category> subcategories) { this.subcategories = subcategories; }
 }
